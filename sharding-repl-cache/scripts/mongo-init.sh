@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Небольшая задержка после старта контейнеров
+sleep 5
+
 echo "[INFO] Инициализация replica set для сервера конфигурации (config_server)..."
 docker compose exec -T configSrv mongosh --port 27017 --quiet --eval "try { rs.initiate({_id: 'config_server', configsvr: true, members: [{_id: 0, host: 'configSrv:27017'}]}); } catch(e) { if (!e.toString().includes('already initialized')) throw e; }" > /dev/null 2>&1
 sleep 2
